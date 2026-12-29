@@ -40,7 +40,8 @@ body { animation:flicker 11s ease infinite; }
 /* LAYOUT — CSS Grid, fully responsive */
 #app {
   position:relative; z-index:1;
-  width:100vw; height:100vh;
+  width:100vw; height:100vh; box-sizing:border-box;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 90px);
   display:grid;
   grid-template-columns: 22vw 1fr 22vw;
   grid-template-rows: 5vh 1fr 5vh;
