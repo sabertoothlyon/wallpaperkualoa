@@ -533,5 +533,33 @@ function animGastro(){
 
 <label id="theme-picker">THEME <select id="theme-select" aria-label="Theme"><option value="original">Original</option><option value="vessel">Vessel Ops</option><option value="pirate">Pirate</option><option value="vice">Vice Sunset</option><option value="kualoa">Kualoa</option><option value="plain">Plain</option></select></label>
 <script>(function(){var sel=document.getElementById('theme-select');var cur=document.documentElement.getAttribute('data-theme')||'vessel';sel.value=cur;sel.addEventListener('change',function(){var v=sel.value;if(v==='original')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);try{localStorage.setItem('theme-'+location.pathname,v)}catch(e){}window.dispatchEvent(new Event('resize'))})})();</script>
+<style>
+#cctv{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0;background:repeating-linear-gradient(0deg,rgba(0,240,255,.06) 0 1px,transparent 1px 3px)}
+#cctv.roll{animation:cctvroll .45s steps(24) 1}
+@keyframes cctvroll{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1}50%{opacity:.7;transform:translateY(3px)}100%{opacity:0;transform:translateY(0)}}
+html[data-theme="pirate"] #cctv,html[data-theme="plain"] #cctv{background:repeating-linear-gradient(0deg,rgba(90,60,20,.05) 0 1px,transparent 1px 4px)}
+html[data-theme="vice"] #cctv{background:repeating-linear-gradient(0deg,rgba(255,60,180,.07) 0 1px,transparent 1px 3px)}
+#cctv-hud{position:fixed;right:10px;bottom:10px;z-index:9999;font:11px 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.08em;color:#9fe8f5;background:rgba(0,18,28,.55);border:1px solid rgba(0,212,255,.35);padding:3px 8px;cursor:pointer;user-select:none}
+html[data-theme="pirate"] #cctv-hud,html[data-theme="plain"] #cctv-hud{color:#5a3c14;background:rgba(250,243,220,.7);border-color:rgba(90,60,20,.4)}
+html[data-theme="vice"] #cctv-hud{color:#ffd7f2;background:rgba(40,0,50,.55);border-color:rgba(255,60,180,.5)}
+#cctv-hud .dot{color:#ff4444;animation:cctvblink 2s steps(1) infinite}
+@keyframes cctvblink{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){#cctv,#cctv-hud .dot{animation:none!important}}
+</style>
+<div id="cctv" aria-hidden="true"></div>
+<button id="cctv-hud" title="Toggle camera refresh effect" aria-label="Toggle camera refresh effect"><span class="dot">●</span> CAM 01 <span id="cctv-clock"></span></button>
+<script>(function(){
+var KEY='cctv-fx-'+location.pathname,on=true;
+try{on=localStorage.getItem(KEY)!=='off'}catch(e){}
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fx=document.getElementById('cctv'),hud=document.getElementById('cctv-hud'),clock=document.getElementById('cctv-clock');
+function tick(){var d=new Date();clock.textContent=d.toLocaleDateString('en-CA',{timeZone:'Pacific/Honolulu'})+' '+d.toLocaleTimeString('en-GB',{timeZone:'Pacific/Honolulu'})}
+tick();setInterval(tick,1000);
+function render(){hud.style.opacity=on?1:.45;hud.firstChild.textContent=on?'●':'○'}
+render();
+hud.addEventListener('click',function(){on=!on;try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}render()});
+function roll(){if(on&&!reduced&&!document.hidden){fx.classList.remove('roll');void fx.offsetWidth;fx.classList.add('roll')}setTimeout(roll,30000+Math.random()*30000)}
+setTimeout(roll,12000+Math.random()*15000);
+})();</script>
 </body>
 </html>
