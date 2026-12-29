@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script id="ktheme-early">(function(){try{var v=localStorage.getItem('ktheme-'+location.pathname);if(v&&v!=='original')document.documentElement.setAttribute('data-ktheme',v)}catch(e){}})();</script>
+<head><script id="ktheme-early">(function(){try{var v=localStorage.getItem('ktheme-'+location.pathname)||'vessel';if(v&&v!=='original')document.documentElement.setAttribute('data-ktheme',v)}catch(e){document.documentElement.setAttribute('data-ktheme','vessel')}})();</script>
 <meta charset="UTF-8">
 <title>Kualoa Ranch Live Wallpaper</title>
 <style>
@@ -540,8 +540,8 @@ function animGastro(){
 </script>
 
 <script id="ktheme-js">
-(function(){var KEY='ktheme-'+location.pathname;var cur='original';
-try{cur=localStorage.getItem(KEY)||document.documentElement.getAttribute('data-ktheme')||'original'}catch(e){}
+(function(){var KEY='ktheme-'+location.pathname;var cur='vessel';
+try{cur=localStorage.getItem(KEY)||document.documentElement.getAttribute('data-ktheme')||'vessel'}catch(e){}
 var wrap=document.createElement('label');wrap.id='ktheme-picker';wrap.innerHTML='THEME <select aria-label="Theme"><option value="original">Original</option><option value="vessel">Vessel Ops</option><option value="pirate">Pirate</option><option value="vice">Vice Sunset</option><option value="kualoa">Kualoa</option><option value="plain">Plain</option></select>';
 document.body.appendChild(wrap);var sel=wrap.querySelector('select');sel.value=cur;
 function apply(v){cur=v;if(v==='original')document.documentElement.removeAttribute('data-ktheme');else document.documentElement.setAttribute('data-ktheme',v);try{localStorage.setItem(KEY,v)}catch(e){}}
