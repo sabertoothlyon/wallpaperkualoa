@@ -6,3 +6,5 @@ An interactive Kualoa Ranch field-guide system.
 - Live data and system log presentation
 
 Live: https://sabertoothlyon.github.io/wallpaperkualoa/
+
+Themes: Original, Vessel Ops, Pirate, Vice Sunset, Kualoa, and Plain — switchable in the corner picker, choice remembered on-device.
