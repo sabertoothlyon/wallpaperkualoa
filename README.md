@@ -1,6 +1,6 @@
 # Kualoa Ranch Live Wallpaper
 
-![wallpaperkualoa](assets/cover.jpg)
+![wallpaperkualoa](assets/cover.svg)
 
 An interactive Kualoa Ranch field-guide system.
 
